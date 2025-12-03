@@ -1,0 +1,62 @@
+<div class="container mx-auto my-5 row row-cols-1 row-cols-md-4 g-4">
+  <div class="col" *ngFor="let prod of filterProducts">
+    <!-- @for(prod of products ;track prod.id) {}
+      @empety{<h1> no product found </h1>}-->
+    <div class="card" appShadowCard externalColor="black">
+      <img
+        [src]="prod.imageUrl"
+        (error)="$any($event.target).src = 'img/notFound1.webp'"
+        class="card-img-top"
+        alt="{{ prod.name }}"
+        style="height: 200px; object-fit: contain; padding: 10px"
+      />
+      <div class="card-body">
+        <h5 class="card-title">{{ prod.name }}</h5>
+        <span class="badge bg-secondary">Category ID : {{ prod.categID }}</span>
+        <p class="card-text">quantity : {{ prod.quantity }}</p>
+        <h4 class="fw-bolder text-success-emphasis">
+          price : {{ prod.price | currency : 'EGP' : 'code' }}
+        </h4>
+        <!-- currency : كود عمله مصر -->
+        @switch(prod.quantity){ @case(0){
+        <p class="badge bg-danger">Out of stock</p>
+        } @case(1){
+        <p class="badge bg-warning text-dark">Last one item</p>
+        } @case(2){
+        <p class="badge bg-info text-dark">Last two items</p>
+        } @default {
+        <p class="badge bg-success">In Stock</p>
+        } }
+
+        <br />
+        <!-- <div [ngSwitch]="prod.quantity">
+            <p *ngSwitchCase="0" class="badge bg-danger">Out of stock</p>
+            <p *ngSwitchCase="1" class="badge bg-warning text-dark">Last one item</p>
+            <p *ngSwitchCase="2" class="badge bg-info text-dark">Last two items</p>
+            <p *ngSwitchDefault class="badge bg-success">In Stock</p>
+        </div> -->
+
+        <!-- <button class="bg-black text-light rounded text-center" [routerLink]="[/'Details',prod.id]">Details<img src="img/details.png" width="30px"></button> -->
+        <button
+          class="bg-black text-light rounded text-center"
+          (click)="navigateToDetails(prod.id)"
+        >
+          Details<img src="img/details.png" width="30px" />
+        </button>
+
+        <br />
+
+        <br />
+
+        <input type="number" min="1" max="5" #countInput />
+        <button
+          class="btn btn-primary"
+          [disabled]="prod.quantity == 0"
+          (click)="buy(countInput.value, prod.price)"
+        >
+          Add to cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

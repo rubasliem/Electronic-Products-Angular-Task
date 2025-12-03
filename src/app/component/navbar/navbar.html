@@ -1,0 +1,49 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container fw-bold">
+    <img src="img/logo.png" alt="logo" width="60" height="60">
+    <a class="navbar-brand me-5 ms-2" href="#"> Electronic-Products </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/Home" routerLinkActive="text-secondary fw-bold">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/Products" routerLinkActive=" text-secondary fw-bold">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/About" routerLinkActive="text-secondary fw-bold">About US</a>
+        </li>
+        
+        <!-- <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Shop
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="#">Discounts</a></li>
+            <li><a class="dropdown-item" href="#">Branchs</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">more INFO</a></li>
+          </ul>
+        </li> -->
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/add-product" routerLinkActive="text-secondary fw-bold"> Add-Product </a>
+        </li>
+
+        
+        <div class="mx-5">
+        <li class="nav-item">
+        <a class="nav-link text-dark  fw-bold" routerLink="/login" routerLinkActive="text-secondary fw-bold" >
+        <span *ngIf="!isUserLoggedIn"> Login </span> 
+        <span *ngIf="isUserLoggedIn"> Logout </span>
+        </a>
+        </li>
+        </div>
+
+      </ul>
+    </div>
+  </div>
+</nav>

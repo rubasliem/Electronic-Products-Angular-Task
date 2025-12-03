@@ -1,0 +1,104 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg">
+        <div class="card-body p-5">
+          <h2 class="text-center mb-4"><i class="bi bi-person-circle"></i> Login</h2>
+
+          <!-- Login Form -->
+          <form *ngIf="!isUserLogged" #loginForm="ngForm" (ngSubmit)="login()">
+            <!-- Email Field -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                [(ngModel)]="user.email"
+                #emailModel="ngModel"
+                required
+                pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                [class.is-invalid]="emailModel.invalid && emailModel.touched"
+                [class.is-valid]="emailModel.valid && emailModel.touched"
+                placeholder="example@gmail.com"
+              />
+              <div class="invalid-feedback" *ngIf="emailModel.errors?.['required']">
+                Email is required
+              </div>
+              <div class="invalid-feedback" *ngIf="emailModel.errors?.['pattern']">
+                Please enter a valid email address
+              </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                [(ngModel)]="user.password"
+                #passwordModel="ngModel"
+                required
+                minlength="6"
+                [class.is-invalid]="passwordModel.invalid && passwordModel.touched"
+                [class.is-valid]="passwordModel.valid && passwordModel.touched"
+                placeholder="Enter your password"
+              />
+              <div class="invalid-feedback" *ngIf="passwordModel.errors?.['required']">
+                Password is required
+              </div>
+              <div class="invalid-feedback" *ngIf="passwordModel.errors?.['minlength']">
+                Password must be at least 6 characters
+              </div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="form-check mb-3">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="remember"
+                name="agree"
+                [(ngModel)]="user.agree"
+              />
+              <label class="form-check-label" for="remember"> Remember Me </label>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg" [disabled]="loginForm.invalid">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+              </button>
+            </div>
+
+            <!-- Forgot Password Link -->
+            <div class="text-center mt-3">
+              <a href="#" class="text-decoration-none">Forgot Password?</a>
+            </div>
+
+            <!-- Register Link -->
+            <div class="text-center mt-2">
+              <span class="text-muted">Don't have an account?</span>
+              <a href="#" class="text-decoration-none ms-1">Sign Up</a>
+            </div>
+          </form>
+
+          <!-- Logged In State -->
+          <div *ngIf="isUserLogged" class="text-center">
+            <div class="alert alert-success" role="alert">
+              <i class="bi bi-check-circle-fill"></i>
+              <h4 class="alert-heading">Welcome!</h4>
+              <p>You are now logged in</p>
+            </div>
+            <button type="button" class="btn btn-outline-danger btn-lg" (click)="logout()">
+              <i class="bi bi-box-arrow-right"></i> Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

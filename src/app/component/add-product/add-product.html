@@ -1,0 +1,135 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0"><i class="bi bi-plus-circle"></i> Add New Product</h3>
+        </div>
+        <div class="card-body p-4">
+          <form (ngSubmit)="addNewProduct()" #addProdForm="ngForm">
+            <div class="mb-3">
+              <label for="exampleInputEmail1" class="form-label"> Name :</label>
+              <input
+                type="text"
+                [(ngModel)]="newProduct.name"
+                class="form-control"
+                name="name"
+                #prdName="ngModel"
+                required
+                pattern="^[a-zA-Z ]{4,15}$"
+              />
+              <div class="text-danger" *ngIf="prdName.invalid && prdName.touched">
+                <p *ngIf="prdName.errors?.['required']">Name is required</p>
+                <p *ngIf="prdName.errors?.['pattern']">
+                  Name must be at least 4 letters (only letters allowed)
+                </p>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="exampleInputPassword1" class="form-label"> Price :</label>
+              <input
+                type="number"
+                [(ngModel)]="newProduct.price"
+                class="form-control"
+                name="price"
+                #prdprice="ngModel"
+                required
+                min="15000"
+              />
+              <div class="text-danger" *ngIf="prdprice.invalid && prdprice.touched">
+                <p *ngIf="prdprice.errors?.['required']">Price is required.</p>
+                <p *ngIf="prdprice.errors?.['min']">Price must not be less than 15,000 EGP.</p>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="exampleInputPassword1" class="form-label"> Quantity :</label>
+              <input
+                type="number"
+                [(ngModel)]="newProduct.quantity"
+                class="form-control"
+                name="quantity"
+                #prdQuantity="ngModel"
+                required
+                min="5"
+              />
+              <div class="text-danger" *ngIf="prdQuantity.invalid && prdQuantity.touched">
+                <p *ngIf="prdQuantity.errors?.['required']">Quantity is required.</p>
+                <p *ngIf="prdQuantity.errors?.['min']">Minimum quantity is 5.</p>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="imageFile" class="form-label">Product Image:</label>
+              <input
+                type="file"
+                class="form-control"
+                id="imageFile"
+                (change)="onFileSelected($event)"
+                accept="image/*"
+                #fileInput
+              />
+
+              <!-- Image Preview -->
+              <div *ngIf="imagePreview" class="mt-3 text-center">
+                <img
+                  [src]="imagePreview"
+                  alt="Product Preview"
+                  class="img-thumbnail"
+                  style="max-width: 300px; max-height: 300px"
+                />
+                <br />
+                <button
+                  type="button"
+                  class="btn btn-sm btn-danger mt-2"
+                  (click)="removeImage(); fileInput.value = ''"
+                >
+                  <i class="bi bi-trash"></i> Remove Image
+                </button>
+              </div>
+
+              <div class="text-danger" *ngIf="!newProduct.imageUrl && prdImage.touched">
+                <p>Image is required.</p>
+              </div>
+
+              <!-- Hidden field for validation -->
+              <input
+                type="hidden"
+                [(ngModel)]="newProduct.imageUrl"
+                name="imageUrl"
+                #prdImage="ngModel"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="category" class="form-label"> Category :</label>
+              <select
+                [(ngModel)]="newProduct.categID"
+                class="form-select"
+                name="categID"
+                #prdCategory="ngModel"
+                required
+              >
+                <option value="" disabled selected>-- Select a category --</option>
+                <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+              </select>
+              <div class="text-danger" *ngIf="prdCategory.invalid && prdCategory.touched">
+                <p>Category selection is required.</p>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="addProdForm.invalid"
+              class="btn btn-primary btn-lg w-100"
+            >
+              <i class="bi bi-check-circle"></i> Add Product
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="card mx-5 my-5 shadow" style="width:500px" >
+  <img [src]="product?.imageUrl" class="card-img-top" alt="..."> 
+  <div class="card-body">
+    <h1 class="card-title">{{product?.name}}</h1>
+    <h4 class="card-title fw-bolder text-success"> price : {{product?.price }} EGP </h4>
+    <p class="card-text">Our electronic products are crafted with premium components and cutting-edge technology to ensure top-tier performance. We are committed to delivering reliable, durable, and innovative solutions that meet the highest quality standards.</p>
+  
+    <button class="btn fw-bold text-success-emphasis mx-auto border-2" (click)="goBack()"> BACK </button>
+    <div class="btn-group d-flex gap-4 my-5">
+    <button type="button" class="btn btn-outline-primary fw-bold"
+    [disabled]="currentId==idsArry[0]" (click)="prev()"> Previous </button>
+    <button type="button" class="btn btn-outline-primary fw-bold"
+    [disabled]="currentId==idsArry[idsArry.length-1]" (click)="next()"> Next </button>
+  </div>
+</div>
+</div>
